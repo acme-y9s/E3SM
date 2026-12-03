@@ -260,3 +260,40 @@ The increase across the restart confirms that cumulative turnover state was
 read from the year-19 restart and continued accumulating through year 37.
 History and restart values need not match exactly because they are written at
 different points in the model timestep.
+
+## Combined reservoir budget closure
+
+The deep-reservoir accounting now includes separate C/N/P closure diagnostics:
+
+```text
+PEAT_DEEP_RESERVOIR_C_BUDGET_RESIDUAL
+PEAT_DEEP_RESERVOIR_N_BUDGET_RESIDUAL
+PEAT_DEEP_RESERVOIR_P_BUDGET_RESIDUAL
+```
+
+For each column and model segment, the closure is evaluated as:
+
+```text
+reservoir storage change - deepest-boundary inflow + turnover release
+```
+
+The residual should remain near zero when boundary inflow, turnover release,
+and reservoir storage updates are mutually consistent. The diagnostics are
+column-level quantities with units of `gC/m2`, `gN/m2`, and `gP/m2`.
+
+### Budget-closure validation on Pathfinder
+
+The turnover case completed an 18-year run followed by an 18-year continuation.
+At year 37, the largest active-column closure residuals were approximately:
+
+```text
+C: 7.5e-16 gC/m2
+N: 2.0e-17 gN/m2
+P: 6.7e-19 gP/m2
+```
+
+These residuals are negligible relative to the corresponding cumulative
+turnover amounts of approximately `8.4e-11 gC/m2`, `2.3e-12 gN/m2`, and
+`7.6e-14 gP/m2`. The cumulative turnover restart variables were present in the
+year-37 restart file, confirming that the closure test includes restartable
+turnover state.
